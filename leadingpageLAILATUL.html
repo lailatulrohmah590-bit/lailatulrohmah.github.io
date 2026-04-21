@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gurame Super | Bibit Unggul & Bergaransi</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --accent: #f97316;
+            --bg-light: #f1f5f9;
+            --bg-section-dark: #e2e8f0;
+            --text-dark: #0f172a;
+            --text-sub: #475569;
+            --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        a { text-decoration: none !important; }
+
+        body { 
+            font-family: 'Manrope', sans-serif; 
+            background-color: var(--bg-light); 
+            color: var(--text-dark); 
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 10px 8%; 
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+            min-height: 130px;
+        }
+
+        .logo { display: flex; align-items: center; gap: 20px; }
+        .logo img { 
+            height: 110px; 
+            width: auto; 
+            object-fit: contain; 
+            transition: transform 0.3s ease;
+        }
+        .logo:hover img { transform: scale(1.05); }
+
+        .logo-text b { 
+            color: var(--primary-dark); 
+            font-size: 1.8rem; 
+            font-family: 'Plus Jakarta Sans'; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: var(--text-dark); font-weight: 700; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 240px 8% 140px; 
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.8) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(30, 64, 175, 0.9) 0%, transparent 50%),
+                linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+            color: white;
+            display: flex; align-items: center; gap: 60px;
+            min-height: 95vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -2px; left: 0; width: 100%; height: 120px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23e2e8f0" fill-opacity="1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+        }
+
+        .hero-content { flex: 1.2; z-index: 2; }
+        .hero-content h1 { 
+            font-size: clamp(2.2rem, 5.5vw, 4.5rem); 
+            font-family: 'Plus Jakarta Sans'; 
+            font-weight: 800; 
+            line-height: 1.1; 
+            margin-bottom: 30px;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .hero-content p { 
+            font-size: 1.2rem; 
+            margin-bottom: 45px; 
+            opacity: 0.9; 
+            max-width: 650px;
+            font-weight: 500;
+        }
+
+        .hero-btns { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+
+        .btn-cta { 
+            background: var(--accent); color: white !important; padding: 20px 40px; border-radius: 15px;
+            font-weight: 800; display: inline-flex; align-items: center; gap: 12px; transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4);
+        }
+        
+        .btn-location { 
+            background: white; color: var(--primary-dark) !important; padding: 20px 40px; border-radius: 15px;
+            font-weight: 800; display: inline-flex; align-items: center; gap: 12px; transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .btn-cta:hover, .btn-location:hover { transform: translateY(-5px); box-shadow: 0 20px 35px rgba(0,0,0,0.2); }
+
+        .hero-image { flex: 1; display: flex; justify-content: center; z-index: 2; }
+        .hero-image img { 
+            width: 100%; max-width: 550px; border-radius: 50px; 
+            border: 12px solid rgba(255,255,255,0.2);
+            animation: floating 5s ease-in-out infinite; 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(1deg); }
+        }
+
+        /* --- Keunggulan --- */
+        .features-section { padding: 120px 8%; background: var(--bg-section-dark); }
+        .section-header { text-align: center; margin-bottom: 70px; }
+        .section-header h2 { font-size: 2.5rem; font-family: 'Plus Jakarta Sans'; font-weight: 800; color: var(--text-dark); margin-bottom: 20px; }
+        
+        .grid-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .feat-card { 
+            background: white; padding: 50px 40px; border-radius: 40px; 
+            border: none; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--shadow-premium);
+        }
+        .feat-card:hover { transform: translateY(-15px); box-shadow: 0 40px 70px rgba(0,0,0,0.15); }
+        .feat-card h3 { color: var(--primary-dark); font-size: 1.7rem; margin-bottom: 20px; font-weight: 800; }
+
+        /* --- Katalog Produk --- */
+        #produk { padding: 120px 8%; background: var(--bg-section-dark); }
+        .grid-products { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 50px; }
+        .prod-card { background: white; border-radius: 45px; overflow: hidden; box-shadow: var(--shadow-premium); transition: 0.4s; }
+        .prod-card:hover { transform: scale(1.02); }
+        .prod-info { padding: 40px; }
+        .price { font-size: 2.5rem; color: var(--primary-dark); font-weight: 800; display: block; margin-bottom: 15px; }
+        .btn-wa { display: block; text-align: center; background: #16a34a; color: white !important; padding: 20px; border-radius: 20px; font-weight: 800; margin-top: 25px; transition: 0.3s; font-size: 1.1rem; }
+        .btn-wa:hover { background: #15803d; transform: scale(1.05); }
+
+        /* --- Pakan Section --- */
+        #pakan { padding: 120px 8%; background: white; }
+        .pakan-container { 
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%); 
+            border-radius: 50px; padding: 80px 60px; color: white; position: relative; overflow: hidden; 
+            box-shadow: 0 30px 60px rgba(30, 64, 175, 0.3);
+        }
+        .pakan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 50px; }
+        .pakan-item { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 40px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.2); }
+
+        /* --- Info Section --- */
+        #info { padding: 120px 8%; background: var(--bg-section-dark); }
+        .ship-card { 
+            background: white; 
+            border-radius: 50px; 
+            display: grid; 
+            grid-template-columns: 1.2fr 0.8fr; 
+            overflow: hidden; 
+            box-shadow: var(--shadow-premium);
+        }
+        .ship-info { padding: 80px; }
+        .ship-info h2 { font-size: 2.5rem; margin-bottom: 30px; font-weight: 800; }
+        .ship-list li { 
+            margin-bottom: 20px; 
+            font-weight: 700; 
+            display: flex; 
+            align-items: center; 
+            gap: 20px; 
+            font-size: 1.1rem; 
+            color: var(--text-dark);
+            padding: 20px 25px;
+            background: #f8fafc;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+        .ship-list li:hover { background: #eff6ff; transform: translateX(10px); }
+        .ship-list .icon { color: #16a34a; font-size: 32px; }
+        .ship-img { background: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1000&auto=format&fit=crop') center/cover; }
+
+        /* --- Footer & WA --- */
+        .wa-float { 
+            position: fixed; bottom: 40px; right: 40px; background: #16a34a; color: white !important; 
+            padding: 20px 35px; border-radius: 100px; font-weight: 800; z-index: 1000;
+            display: flex; align-items: center; gap: 15px; box-shadow: 0 20px 40px rgba(22, 163, 74, 0.4);
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        .wa-float:hover { background: #15803d; transform: scale(1.1); }
+        footer { background: #020617; color: white; padding: 80px 8%; text-align: center; }
+
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .hero { flex-direction: column; text-align: center; padding-top: 220px; }
+            .hero-image { order: -1; }
+            .logo img { height: 80px; }
+            .ship-card { grid-template-columns: 1fr; }
+            .ship-info { padding: 50px 30px; }
+            .ship-img { min-height: 300px; }
+            nav { min-height: 100px; }
+            .logo-text b { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="logo-ikan.png" alt="Logo">
+            <div class="logo-text"><b>BIBIT GURAME</b></div>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#keunggulan">Keunggulan</a>
+            <a href="#produk">Katalog</a>
+            <a href="#pakan">Saran Pakan</a>
+            <a href="#info">Info</a>
+        </div>
+        <a href="https://wa.me/6282338830293?text=Halo%20Admin%2C%20saya%20tertarik%20dengan%20bibit%20guramenya.%20Bisa%20tanya-tanya%20dulu%3F" class="btn-cta" style="padding: 12px 30px; font-size: 1rem;">Hubungi Kami</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Panen Gurame Lebih Melimpah Dengan Bibit Grade A</h1>
+            <p>Dapatkan bibit unggul hasil sortir ketat yang tahan penyakit dan memiliki pertumbuhan seragam. Solusi investasi kolam terbaik untuk keuntungan maksimal Anda.</p>
+            <div class="hero-btns">
+                <a href="#produk" class="btn-cta">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    Lihat Katalog
+                </a>
+                <a href="https://goo.gl/maps/HDi1QdyANpkMT1Kr6" target="_blank" class="btn-location">
+                    <span class="material-symbols-outlined">location_on</span>
+                    Lokasi Kolam
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="benih-ikan-gurame-harga.jpg" alt="Bibit Gurame Unggul">
+        </div>
+    </section>
+
+    <section id="keunggulan" class="features-section">
+        <div class="section-header">
+            <h2>Kualitas Tanpa Kompromi</h2>
+            <p>Alasan mengapa pembudidaya profesional memilih bibit dari kami.</p>
+        </div>
+        <div class="grid-features">
+            <div class="feat-card">
+                <h3>Indukan Grade A</h3>
+                <p>Berasal dari indukan pilihan untuk memastikan pertumbuhan yang stabil dan efisiensi pakan yang maksimal.</p>
+            </div>
+            <div class="feat-card">
+                <h3>Vaksinasi Lengkap</h3>
+                <p>Setiap bibit telah melewati proses karantina dan vaksinasi agar tahan terhadap perubahan cuaca ekstrem.</p>
+            </div>
+            <div class="feat-card">
+                <h3>Garansi Hidup</h3>
+                <p>Kami memberikan jaminan 100% ikan hidup sampai tujuan. Jika ada yang mati di perjalanan, kami ganti baru.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="produk">
+        <div class="section-header">
+            <h2>Katalog Bibit</h2>
+            <p>Tersedia berbagai ukuran siap tebar ke kolam Anda.</p>
+        </div>
+        <div class="grid-products">
+            <div class="prod-card">
+                <img src="" style="width:100%; height:300px; object-fit:cover;">
+                <div class="prod-info">
+                    <span class="price">Rp 400.000</span>
+                    <p style="font-weight: 800; font-size: 1.4rem;">Ukuran 7-8 cm</p>
+                    <p style="color: var(--text-sub);">Paket Isi 1.000 Ekor</p>
+                    <a href="https://wa.me/6282338830293?text=Halo%20Admin%2C%20saya%20ingin%20pesan%20Paket%20Bibit%20Gurame%20Ukuran%207-8%20cm%20(Isi%201.000%20Ekor).%20Apakah%20stok%20masih%20tersedia%3F" class="btn-wa">Pesan Ukuran Ini</a>
+                </div>
+            </div>
+            <div class="prod-card">
+                <img src="" style="width:100%; height:300px; object-fit:cover;">
+                <div class="prod-info">
+                    <span class="price">Rp 500.000</span>
+                    <p style="font-weight: 800; font-size: 1.4rem;">Ukuran 9-10 cm</p>
+                    <p style="color: var(--text-sub);">Paket Isi 1.000 Ekor</p>
+                    <a href="https://wa.me/6282338830293?text=Halo%20Admin%2C%20saya%20ingin%20pesan%20Paket%20Bibit%20Gurame%20Ukuran%209-10%20cm%20(Isi%201.000%20Ekor).%20Bisa%20info%20prosedur%20pengirimannya%3F" class="btn-wa">Pesan Ukuran Ini</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pakan">
+        <div class="pakan-container">
+            <h2 style="font-family: 'Plus Jakarta Sans'; font-size: 2.5rem; font-weight: 800;">Rekomendasi Pakan</h2>
+            <p style="font-size: 1.2rem; opacity: 0.8;">Manajemen pakan yang tepat menentukan kecepatan panen Anda.</p>
+            <div class="pakan-grid">
+                <div class="pakan-item">
+                    <h4>Cacing Sutra</h4>
+                    <p>Untuk mempercepat pertumbuhan, meningkatkan kelangsungan hidup (sintasan), dan memenuhi kebutuhan protein tinggi pada fase larva hingga benih.</p>
+                </div>
+                <div class="pakan-item">
+                    <h4>PF 800 / 1000</h4>
+                    <p>Sangat baik untuk memperkuat daya tahan tubuh bibit gurame baru tebar.</p>
+                </div>
+                <div class="pakan-item">
+                    <h4>Daun Senthe / Talas</h4>
+                    <p>Serat alami yang membantu pencernaan ikan tetap sehat dan air kolam tetap terjaga.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="info">
+        <div class="ship-card">
+            <div class="ship-info">
+                <h2 style="color: var(--primary-dark); font-family: 'Plus Jakarta Sans';">Info Pengiriman</h2>
+                <ul class="ship-list">
+                    <li><span class="material-symbols-outlined icon">check_circle</span> Bisa Bayar di Tempat (COD)</li>
+                    <li><span class="material-symbols-outlined icon">local_shipping</span> Ongkir Menyesuaikan tempat Yang Dituju</li>
+                    <li><span class="material-symbols-outlined icon">shield_with_heart</span> Ada Biaya Tambahan Pengaman Extra</li>
+                </ul>
+            </div>
+            <div class="ship-img"></div>
+        </div>
+    </section>
+
+    <footer>
+        <h2 style="margin-bottom: 15px; font-family: 'Plus Jakarta Sans'; font-size: 2rem;">BIBIT GURAME</h2>
+        <p>© 2026 Bibit Gurame Terpercaya - Umbulsari, Jawa Timur.</p>
+    </footer>
+
+    <a href="https://wa.me/6282338830293?text=Halo%20Admin%2C%20saya%20ingin%20cek%20stok%20bibit%20gurame%20hari%20ini.%20Bisa%20dibantu%3F" class="wa-float">
+        <span class="material-symbols-outlined">chat</span> Chat Pemesanan
+    </a>
+
+</body>
+</html>
